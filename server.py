@@ -1,6 +1,6 @@
 """Run BULKHEAD locally with no dependencies:  python3 server.py  ->  http://localhost:8000
 
-Serves public/ and the same three endpoints as the Vercel functions in api/.
+Serves public/ and the same four endpoints as the Vercel functions in api/.
 """
 import json
 import os
@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from bulkhead.service import decode_text, design_info, sample  # noqa: E402
+from bulkhead.service import decode_text, design_info, investigate_text, sample  # noqa: E402
 from bulkhead.web import read_json, send  # noqa: E402
 
 
@@ -44,10 +44,11 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        if urlparse(self.path).path != "/api/decode":
+        route = {"/api/decode": decode_text, "/api/insider": investigate_text}.get(urlparse(self.path).path)
+        if not route:
             return send(self, 404, {"error": "Unknown endpoint."})
         try:
-            out = decode_text(read_json(self).get("text", ""))
+            out = route(read_json(self).get("text", ""))
         except ValueError as e:
             return send(self, 400, {"error": str(e)})
         send(self, 400 if "error" in out else 200, out)

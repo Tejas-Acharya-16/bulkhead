@@ -1,0 +1,160 @@
+{
+ "trials": 200,
+ "seed": 13,
+ "design": {
+  "people": 27,
+  "per_subject": {
+   "phy": 9,
+   "chem": 9,
+   "math": 9
+  },
+  "pool_per_subject": {
+   "phy": 90,
+   "chem": 90,
+   "math": 90
+  },
+  "slice_size": {
+   "phy": 30,
+   "chem": 30,
+   "math": 30
+  },
+  "paper_per_subject": 30,
+  "max_pair_overlap": {
+   "phy": 10,
+   "chem": 10,
+   "math": 10
+  },
+  "roles": [
+   "setter",
+   "translator",
+   "back-translator"
+  ],
+  "seats_per_role": 3,
+  "commitment": "3a71ca7af2763c9d619361b7609430eea926ffac2652279794cd8799541a3c7f"
+ },
+ "rows": [
+  {
+   "scenario": "Seller's proof: 5 questions from one slice",
+   "named_exactly": 0.98,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.02,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 30,
+   "matched_median": 5,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "Seller's proof: 3 questions from one slice",
+   "named_exactly": 0.78,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.22,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 30,
+   "matched_median": 3,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 4
+  },
+  {
+   "scenario": "Whole slice in a guess paper, 1 real to 3 fake (2026 shape)",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 30,
+   "matched_median": 30,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "Notes 'in brief': 75% of a slice, half the words dropped",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 30,
+   "matched_median": 20,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "Badly copied: 20% character errors, 60% copied",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 30,
+   "matched_median": 9,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "Two insiders, same subject, different roles",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 50,
+   "matched_median": 28,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "Two insiders, same subject, same role",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 60,
+   "matched_median": 30,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "Three insiders, three subjects (2026 pattern)",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.0,
+   "burned_median": 90,
+   "matched_median": 54,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  },
+  {
+   "scenario": "No leak: real decoys only",
+   "named_exactly": 1.0,
+   "wrong_person_named": 0.0,
+   "ambiguous_but_contains_insider": 0.0,
+   "wider": 0.0,
+   "watch": 0.005,
+   "burned_median": 0,
+   "matched_median": 0,
+   "leaked_left_in_new_paper_worst": 0,
+   "seen_by_named_left_worst": 0,
+   "short_worst": 0
+  }
+ ],
+ "seconds": 65.9,
+ "labels": {
+  "questions": "REAL (JEEBench)",
+  "leaks": "SIMULATED",
+  "people design": "ASSUMED"
+ }
+}

@@ -7,9 +7,13 @@
     line: "one print line", press: "a whole press", small: "a 12-question leak", heavy: "a badly copied leak",
     rewrite70: "a rewritten leak (70% of words dropped)", two: "two leakers", setter: "the setter's copy",
     shared: "shared questions only", null: "no leak at all", photo: "a photographed guess paper", panel: "the chemistry setters and translators (the 2026 pattern)",
+    seller_sample: "a seller's 5-question proof sample", guess_2026: "a guess paper with 1 real question in 4 (the 2026 shape)",
+    in_brief: "notes taken 'in brief' (half the words dropped)", two_insiders: "two insiders in one subject",
+    three_subjects: "three experts in three subjects (the 2026 pattern)", no_leak: "no leak at all",
   };
   let design = null;
   let truth = null;
+  let stage = "before";
 
   const el = (tag, attrs = {}, parent) => {
     const n = document.createElementNS(SVG, tag);
@@ -185,6 +189,7 @@
   // ---------- actions ----------
   async function loadSample(kind, btn) {
     document.querySelectorAll(".samples button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    if (window.BH_before) window.BH_before.clearTruth();
     const seed = 1 + Math.floor(Math.random() * 9999);
     $("status").textContent = "Building a simulated leak…";
     try {
@@ -195,7 +200,9 @@
       truth = data.truth;
       const note = $("sample-note");
       note.hidden = false;
-      note.textContent = `Simulated leak from ${SAMPLE_NAMES[kind]}, seed ${seed}: ${data.truth.real_questions} bank questions hidden among ${data.truth.decoys} real JEE questions that are not in the bank. The answer key appears after you run it.`;
+      note.textContent = data.truth.decoys
+        ? `Simulated leak from ${SAMPLE_NAMES[kind]}, seed ${seed}: ${data.truth.real_questions} pool questions hidden among ${data.truth.decoys} real JEE questions that are not in the pool. The answer key appears after you run it.`
+        : `Simulated leak from ${SAMPLE_NAMES[kind]}, seed ${seed}: ${data.truth.real_questions} pool questions, retyped with copying errors. The answer key appears after you run it.`;
       $("status").textContent = "";
     } catch (e) {
       $("status").textContent = e.message;
@@ -210,11 +217,13 @@
     $("status").textContent = "Reading the paper…";
     const t0 = performance.now();
     try {
-      const res = await fetch("/api/decode", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+      const url = stage === "before" ? "/api/insider" : "/api/decode";
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
       const data = await res.json();
       if (!res.ok || data.error) throw new Error(data.error || "The decoder could not read this text.");
-      render(data);
-      if (window.matchMedia("(max-width: 980px)").matches) $("verdict-line").scrollIntoView({ block: "start" });
+      if (stage === "before") window.BH_before.render(data, truth);
+      else render(data);
+      if (window.matchMedia("(max-width: 980px)").matches) $(stage === "before" ? "b-verdict-line" : "verdict-line").scrollIntoView({ block: "start" });
       $("status").textContent = `Read ${data.questions_read} questions in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
     } catch (e) {
       $("status").textContent = e.message;
@@ -295,11 +304,27 @@
     }
   });
 
+  function setStage(next) {
+    stage = next;
+    document.querySelectorAll(".stages [role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.stage === next)));
+    $("desk").hidden = next === "scan";
+    $("scan-view").hidden = next !== "scan";
+    $("samples-before").hidden = next !== "before";
+    $("samples-after").hidden = next !== "after";
+    $("before-view").hidden = next !== "before";
+    $("after-view").hidden = next !== "after";
+    $("photo").closest(".photo-row").hidden = false;
+    if (next === "scan" && window.BH_before) window.BH_before.showScan();
+    $("leak").value = ""; truth = null; $("sample-note").hidden = true; $("status").textContent = "";
+    document.querySelectorAll(".samples button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  }
+  document.querySelectorAll(".stages [role=tab]").forEach((t) => t.addEventListener("click", () => setStage(t.dataset.stage)));
+
   $("leak").addEventListener("input", () => {
-    if (truth) { truth = null; $("sample-note").hidden = true; $("truth").hidden = true;
+    if (truth) { truth = null; $("sample-note").hidden = true; $("truth").hidden = true; $("b-truth").hidden = true;
       document.querySelectorAll(".samples button").forEach((b) => b.setAttribute("aria-pressed", "false")); }
   });
-  document.querySelectorAll(".samples button").forEach((b) => b.addEventListener("click", () => loadSample(b.dataset.kind, b)));
+  document.querySelectorAll("#samples-before button, #samples-after button").forEach((b) => b.addEventListener("click", () => loadSample(b.dataset.kind, b)));
   $("decode").addEventListener("click", decode);
 
   fetch("/api/design").then((r) => r.json()).then((d) => {
@@ -308,6 +333,7 @@
       `Demo exam: every form has ${d.form_size} questions, ${d.shared} shared and ${d.unique_per_compartment} its own. ` +
       `${d.compartments} print lines at ${Object.keys(d.presses).length} presses. Bank: ${d.bank} real JEE Advanced questions.`;
     $("need").textContent = d.presence_t;
+    if (window.BH_before) window.BH_before.setDesign(d);
     if (d.commitment) $("commit").textContent =
       `Bank and custody map fingerprint (SHA-256), fixed before the exam and checked on every run: ${d.commitment.slice(0, 16)}…${d.commitment.slice(-8)}`;
     drawChain(null);

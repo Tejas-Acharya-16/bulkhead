@@ -1,0 +1,106 @@
+{
+ "trials": 25,
+ "candidates": 10000,
+ "cities": 20,
+ "seed": 17,
+ "paper": 90,
+ "slice_items_in_paper": {
+  "chem-B1": 10,
+  "chem-B2": 15,
+  "chem-B3": 5,
+  "chem-S1": 6,
+  "chem-S2": 10,
+  "chem-S3": 14,
+  "chem-T1": 11,
+  "chem-T2": 10,
+  "chem-T3": 9,
+  "math-B1": 10,
+  "math-B2": 9,
+  "math-B3": 11,
+  "math-S1": 10,
+  "math-S2": 8,
+  "math-S3": 12,
+  "math-T1": 12,
+  "math-T2": 13,
+  "math-T3": 5,
+  "phy-B1": 7,
+  "phy-B2": 12,
+  "phy-B3": 11,
+  "phy-S1": 10,
+  "phy-S2": 12,
+  "phy-S3": 8,
+  "phy-T1": 10,
+  "phy-T2": 6,
+  "phy-T3": 14
+ },
+ "rows": [
+  {
+   "scenario": "Tuition batch of 25, one city",
+   "right_insiders_named": 1.0,
+   "wrong_insider_named": 0.0,
+   "city_named": 1.0,
+   "beneficiaries_flagged": 0.685,
+   "honest_flagged_median": 0,
+   "honest_flagged_worst": 18
+  },
+  {
+   "scenario": "Tuition batch of 10, one city",
+   "right_insiders_named": 0.0,
+   "wrong_insider_named": 0.0,
+   "city_named": 0.0,
+   "beneficiaries_flagged": 0.0,
+   "honest_flagged_median": 0,
+   "honest_flagged_worst": 0
+  },
+  {
+   "scenario": "Told only 60% of the slice, batch of 25",
+   "right_insiders_named": 0.44,
+   "wrong_insider_named": 0.0,
+   "city_named": 0.44,
+   "beneficiaries_flagged": 0.226,
+   "honest_flagged_median": 0,
+   "honest_flagged_worst": 2
+  },
+  {
+   "scenario": "Sold across the country to 100 (1%)",
+   "right_insiders_named": 1.0,
+   "wrong_insider_named": 0.0,
+   "city_named": null,
+   "beneficiaries_flagged": 0.652,
+   "honest_flagged_median": 10,
+   "honest_flagged_worst": 16
+  },
+  {
+   "scenario": "Sold across the country to 50 (0.5%)",
+   "right_insiders_named": 0.96,
+   "wrong_insider_named": 0.0,
+   "city_named": null,
+   "beneficiaries_flagged": 0.662,
+   "honest_flagged_median": 11,
+   "honest_flagged_worst": 16
+  },
+  {
+   "scenario": "Two insiders, two subjects, two cities",
+   "right_insiders_named": 0.84,
+   "wrong_insider_named": 0.0,
+   "city_named": 0.84,
+   "beneficiaries_flagged": 0.544,
+   "honest_flagged_median": 0,
+   "honest_flagged_worst": 2
+  },
+  {
+   "scenario": "No leak",
+   "right_insiders_named": 1.0,
+   "wrong_insider_named": 0.0,
+   "city_named": null,
+   "beneficiaries_flagged": null,
+   "honest_flagged_median": 0,
+   "honest_flagged_worst": 0
+  }
+ ],
+ "seconds": 469.9,
+ "labels": {
+  "design": "REAL people.json and JEE pool",
+  "responses": "SIMULATED (2PL, ASSUMED)"
+ }
+}

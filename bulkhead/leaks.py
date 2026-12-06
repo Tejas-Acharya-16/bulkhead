@@ -66,3 +66,42 @@ def guess_paper(design, decoys, kind="line", seed=1):
     truth = {"kind": kind, "sources": sources or ["none"], "real_questions": len(leaked),
              "decoys": len(decoys), "label": "SIMULATED leak copy built from real JEE questions"}
     return text, truth
+
+
+# Before the exam: leaks from insiders' slices (people.json). SIMULATED, from real JEE questions.
+# kind: (people, items taken from each slice (int = count, float = share), char errors, share copied,
+#        words dropped, decoys mixed in)
+INSIDER_KINDS = {
+    "seller_sample": (["chem-B2"], 5, 0.08, 0.8, 0.0, 0),
+    "guess_2026": (["chem-B2"], 1.0, 0.08, 0.8, 0.0, 90),
+    "in_brief": (["chem-B2"], 0.75, 0.08, 1.0, 0.5, 0),
+    "two_insiders": (["chem-S1", "chem-T3"], 0.5, 0.08, 0.8, 0.0, 30),
+    "three_subjects": (["chem-B2", "phy-T1", "math-S3"], 0.6, 0.08, 0.8, 0.0, 60),
+    "no_leak": ([], 0, 0.08, 0.8, 0.0, 30),
+}
+
+
+def insider_leak(design, slices, people, take, e, keep, drop, decoys, rng):
+    """Return (questions, leaked_ids). Each named person leaks part of their own slice."""
+    leaked = []
+    for p in people:
+        held = sorted(slices.holdings[p])
+        n = take if isinstance(take, int) else max(1, round(take * len(held)))
+        leaked += rng.sample(held, min(n, len(held)))
+    tx = (lambda t: rewrite(t, drop, rng)) if drop else (lambda t: t)
+    qs = [noisy(tx(design.by_id[q]["text"]), e, keep, rng) for q in leaked]
+    qs += [noisy(tx(d["text"]), e, keep, rng) for d in decoys]
+    rng.shuffle(qs)
+    return qs, leaked
+
+
+def insider_paper(design, slices, decoys, kind="seller_sample", seed=1):
+    people, take, e, keep, drop, n_decoys = INSIDER_KINDS[kind]
+    rng = random.Random(seed)
+    pick = rng.sample(decoys, min(n_decoys, len(decoys)))
+    qs, leaked = insider_leak(design, slices, people, take, e, keep, drop, pick, rng)
+    text = "\n\n".join(f"Q{i}. {q}" for i, q in enumerate(qs, 1))
+    truth = {"kind": kind, "people": [slices.label(p) for p in people] or ["nobody"],
+             "real_questions": len(leaked), "decoys": len(pick),
+             "label": "SIMULATED leak built from real JEE questions"}
+    return text, truth

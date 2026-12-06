@@ -1,9 +1,9 @@
 # Bulkhead
 
-**Make any exam leak name its source, and re-test only the candidates it could have reached.**
+**Every insider holds a different slice of the questions. A leak names who held it, and is struck out before the exam.**
 
-> A QR code can be cropped and a canary's wording paraphrased. The questions cannot be dropped: they are
-> what the leak sells. Bulkhead makes the questions themselves the tracer.
+> To sell a leak you have to show it, and to use it your students have to score on it. In Bulkhead both
+> acts point to one person: the questions are the tracer, not a mark on the paper.
 
 Track: Open Innovation · NovaStark Hacks 2026 · Team NovaNex
 
@@ -16,19 +16,63 @@ Team NovaNex, RGIPT: Manmath Kapse (lead), Adi Pandey, Tejas Prakash.
 ## The problem
 
 On 3 May 2026, 22.79 lakh candidates sat NEET-UG. A "guess paper" whose chemistry questions all matched the
-real paper surfaced, the exam was cancelled, and it was held again on 21 June. NTA gave the CBI the names of
-about 26 to 27 chemistry setters and translators and replaced every setter and translator for the re-exam.
-In 2024 the Supreme Court refused a re-test because nothing on record showed the leak went beyond Patna and
-Hazaribagh. In 2018, after a CBSE leak, experts noted that the board had once used different question sets
-for different regions and had moved to one national set, so a leak anywhere now hits everyone.
-(Sources, all opened: Kerala Kaumudi, 13 May 2026; Outlook India, 20 May 2026; Careers360/PTI, 7 Aug 2026;
-Scroll, 23 Jul 2024; Careers360, 31 Mar 2018.)
+real paper surfaced, the exam was cancelled, and it was held again on 21 June. The CBI's chargesheet names
+three NTA subject experts (chemistry, physics, botany) as the sources: the experts worked on more than one
+stage, which let them see the complete set of questions; the chemistry expert noted all 135 chemistry
+questions "in brief" on chits; nobody was frisked; and CCTV was kept for only 20 to 25 days, so footage from
+the confidential work (ended 7 April) was gone when the case was registered on 12 May. An expert panel then
+found that the leaked material matched best, up to 85%, the sets the accused experts had access to: the
+attribution Bulkhead is built to make in seconds was done by hand, months later. In 2024 the Supreme Court
+refused a re-test because nothing on record showed the leak went beyond Patna and Hazaribagh. (Sources:
+news reports of the CBI chargesheet in ThePrint, "In CBI chargesheet, details of how NTA 'shortcomings'
+set stage for NEET paper leak"; Careers360, 7 Aug 2026; The Daily Pioneer, "From coaching notebooks to
+biometrics"; also Kerala Kaumudi, 13 May 2026, and Scroll, 23 Jul 2024. The chargesheet's claims are
+allegations until a court rules.)
 
-Every centre receives the same questions, so a leaked copy cannot say where it escaped. Investigators start
-from nothing, and the safe response is to cancel for everyone. QR codes and serial watermarks do not help:
-a leak travels as a handwritten or retyped guess paper, and no mark survives that.
+What has changed since: NEET-UG moves to a computer-based test from 2027, and the Nilekani task force has
+proposed subject question vaults with the paper assembled about an hour before the exam (ThePrint,
+25 Nov 2026). Neither records who saw which question, so neither can say who leaked, and a vault still
+needs people to write, translate and check every question.
 
 ## The idea
+
+Bulkhead decides, before anyone sees a question, which people see which questions, so that whatever leaks
+can only have come from one of them.
+
+```mermaid
+flowchart LR
+  A["March: 27 people each see a different slice<br/>(per subject: 3 setters, 3 translators,<br/>3 back-translators; any two share at most 1/9)"] --> B["Exam morning: software draws<br/>the paper from the pool"]
+  A --> L["A seller shows 5 questions<br/>to prove the leak is real"]
+  L --> N["Bulkhead names the one person<br/>whose slice holds them"]
+  N --> X["Everything that person saw<br/>is struck from the draw"]
+  X --> B
+  B --> R["After the exam: results"]
+  R --> SC["Scan: did a group in one city score<br/>far above itself on one slice?"]
+  SC --> N2["Names the slice's holder and the city,<br/>flags candidates for review"]
+```
+
+1. **Slices.** The pool holds three questions for every slot in the paper. Each question is seen by one
+   setter, one translator and one back-translator, chosen by a fixed design: every person sees a third of
+   their subject's pool, two people in the same role share nothing, and two people in different roles share
+   exactly a ninth. The assignment's SHA-256 is published before anyone sees a question. Nobody sees the
+   paper; software draws it on the exam morning.
+2. **Before the exam, a sample surfaces.** A seller has to show real questions to be believed. Paste any
+   text (or a photo): five matched questions name the one person whose slice holds them. Everything that
+   person ever saw is struck from the draw. By design, one insider's unseen remainder (two-thirds of the
+   pool) still fills the paper, so the exam goes ahead.
+3. **After the exam, no paper found.** A leak that never surfaces is still used: students who were told one
+   slice score far better on exactly those questions than the rest of their paper predicts. Finding that
+   is hard when the leaked set is unknown (Belov 2016; LSAC RR 14-01). Bulkhead makes it known in advance:
+   a leak from one insider can only be one of 27 published slices, so the scan runs 27 tests in every city
+   and names the slice, the city and the candidates to review.
+4. **After the exam, a guess paper surfaces** (pen-and-paper exams). The paper is printed on 8 lines at
+   4 presses, each form with a shared block and a block only its line holds; the leak's questions name the
+   line, and only that line's candidates re-sit. This is the original Bulkhead, described below.
+
+The same matcher reads all of it: retyped, rewritten, partly copied or photographed text, with no
+language model in the verdict.
+
+## After the exam: print lines (pen-and-paper)
 
 Split the exam along its chain of custody, the way a ship is split into watertight compartments.
 
@@ -68,6 +112,48 @@ custody map. The matcher only adds speed. A weaker matcher can make Bulkhead say
 situation), but naming a wrong line would need several false matches in the same line.
 
 ## Results
+
+### Before the exam: insider leaks (200 simulated leaks per row)
+
+Question text REAL (JEEBench); leaks SIMULATED; people design ASSUMED: per subject 3 setters, 3 translators, 3 back-translators, each question seen by one of each; pool 90 per subject, paper 30 per subject; any two people share at most 10 questions.
+
+| Scenario | Named exactly | Wrong person named | Ambiguous, insider among them | Too few to name | Wider | Burned (median) | Leaked left in new paper (worst) | Seen by named left (worst) | Short (worst) |
+|---|---|---|---|---|---|---|---|---|---|
+| Seller's proof: 5 questions from one slice | 0.980 | 0.000 | 0.020 | 0.000 | 0.000 | 30 | 0 | 0 | 0 |
+| Seller's proof: 3 questions from one slice | 0.780 | 0.000 | 0.220 | 0.000 | 0.000 | 30 | 0 | 0 | 4 |
+| Whole slice in a guess paper, 1 real to 3 fake (2026 shape) | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 30 | 0 | 0 | 0 |
+| Notes 'in brief': 75% of a slice, half the words dropped | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 30 | 0 | 0 | 0 |
+| Badly copied: 20% character errors, 60% copied | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 30 | 0 | 0 | 0 |
+| Two insiders, same subject, different roles | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 50 | 0 | 0 | 0 |
+| Two insiders, same subject, same role | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 60 | 0 | 0 | 0 |
+| Three insiders, three subjects (2026 pattern) | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 90 | 0 | 0 | 0 |
+| No leak: real decoys only | 1.000 | 0.000 | 0.000 | 0.005 | 0.000 | 0 | 0 | 0 | 0 |
+
+1,800 simulated insider leaks, and nobody was ever wrongly named. A 3-question sample is sometimes
+too close to call between two or three people (22%). All their slices are then struck, and in the worst case
+the unseen pool is 4 questions short of a full paper. A single chance match (once in 200 papers with no leak)
+is only struck and watched, never named. Reproduce with `python3 eval/insider_eval.py`.
+
+### After the exam, no leaked paper: the results scan (25 simulated exams per row, 10,000 candidates in 20 cities)
+
+Pool, slices and drawn paper: the real design. Responses SIMULATED (2PL, ASSUMED). A slice is named only below a family-wise error of 1e-6.
+
+| Scenario | Right insider(s) named | Wrong insider named | City named | Beneficiaries flagged | Honest candidates flagged (median / worst) |
+|---|---|---|---|---|---|
+| Tuition batch of 25, one city | 1.000 | 0.000 | 1.000 | 0.685 | 0 / 18 |
+| Tuition batch of 10, one city | 0.000 | 0.000 | 0.000 | 0.000 | 0 / 0 |
+| Told only 60% of the slice, batch of 25 | 0.440 | 0.000 | 0.440 | 0.226 | 0 / 2 |
+| Sold across the country to 100 (1%) | 1.000 | 0.000 | n/a | 0.652 | 10 / 16 |
+| Sold across the country to 50 (0.5%) | 0.960 | 0.000 | n/a | 0.662 | 11 / 16 |
+| Two insiders, two subjects, two cities | 0.840 | 0.000 | 0.840 | 0.544 | 0 / 2 |
+| No leak | 1.000 | 0.000 | n/a | n/a | 0 / 0 |
+
+No scenario named a wrong insider. The scan has a floor: it did not find a tuition batch of 10 in one city
+(about 500 candidates), and it found students told only 60% of a slice in 44% of exams. Responses are
+SIMULATED from a standard 2PL test model (ASSUMED parameters); real response data is the next test.
+Reproduce with `python3 eval/scan_eval.py` (needs numpy).
+
+### After the exam, a guess paper: print lines (pen-and-paper)
 
 Question text is **real**: 485 JEE Advanced questions (2016–2023) from JEEBench, after removing
 near-duplicates. Leak copies are **simulated** from them with **assumed** copying noise. The demo exam
@@ -177,6 +263,19 @@ never contained.
 
 ## Limits we know about
 
+- **No judge has scored the idea 9.** Fresh-chat judges with web search scored the slices idea 7 to 8 for
+  innovation and 7 for uniqueness, and the twin test found close relatives (sliced banks, fingerprinted
+  insider copies). The full record is in `docs/WINNERS_FRAME.md`.
+- **People design is assumed.** Three setters, three translators and three back-translators per subject,
+  each question seen by one of each. NEET has 13 languages with two translators each. More people per
+  question needs more seats per role, so each person sees less. That is not tested yet.
+- **Pool cost.** The pool holds three questions per slot, so about three times the writing and translation
+  work.
+- **Results scan floor.** It does not find a batch of 10 in a city of about 500, and it weakens when students
+  are told only part of a slice. Tested on simulated responses only.
+- **Colluding insiders.** If people covering all three roles in one subject collude, the unseen pool can
+  fall short of a paper, and that subject must be re-set.
+
 - **Bank cost.** 4.5× more questions to set and review. This is the price of the guarantee.
 - **Fairness across blocks.** Own blocks differ in difficulty; percentile scoring within each line handles
   it the way JEE Main handles shifts. This needs a psychometrician's review before real use.
@@ -193,7 +292,20 @@ never contained.
 
 ## Questions judges ask
 
-**Isn't this the canary trap?** Same family. A canary's bait is wording, which a leaker can change. Bulkhead's
+**NTA is building a question vault and moving to CBT. Why this?** A vault and a CBT still need people to
+write, translate and check every question, and neither records who saw which. Bulkhead is the access plan
+for the vault: it decides who sees what, so a leak names its holder.
+
+**Isn't a sliced pool with a late draw already proposed?** Yes, close ideas exist (a question vault, a
+sliced bank with exposure caps). The part we have not found anywhere is the published overlap design that
+lets five questions, or one city's scores, name one person, and the guarantee that striking that person
+still leaves a full paper.
+
+**What if the leak is never found?** The results scan. Students who were told one slice score far above
+what the rest of their paper predicts, on exactly that slice, and the scan tests all 27 slices in every
+city. See the results above for where it works and where it does not.
+
+**Isn't this the canary trap?** Same family (and traitor tracing, 1994). A canary's bait is wording, which a leaker can change. Bulkhead's
 bait is the questions, which a leaker cannot drop without dropping what they sell. The canary only names a
 culprit; Bulkhead also limits who re-sits.
 
@@ -260,11 +372,15 @@ Deploy: import the repo on Vercel (framework preset "Other"). `public/` is serve
 
 | Method | Path | Body or query | Returns |
 |---|---|---|---|
-| POST | `/api/decode` | `{"text": "..."}` | verdict, named nodes, hits per line, evidence, response plan |
+| POST | `/api/insider` | `{"text": "..."}` | before the exam: named person(s), questions struck, the redrawn paper, evidence |
+| POST | `/api/decode` | `{"text": "..."}` | after the exam: verdict, named print lines, hits per line, evidence, response plan |
 | GET | `/api/sample` | `?kind=line&seed=1` | a simulated guess paper and its answer key |
-| GET | `/api/design` | | compartments, presses, bank size, τ, presence rule |
+| GET | `/api/design` | | compartments, presses, bank size, τ, presence rule, the 27 people and their slice sizes |
 
-Sample kinds: `line`, `press`, `small`, `heavy`, `rewrite70`, `two`, `setter`, `panel`, `shared`, `null`.
+Sample kinds before the exam: `seller_sample`, `guess_2026`, `in_brief`, `two_insiders`, `three_subjects`,
+`no_leak`. After the exam: `line`, `press`, `small`, `heavy`, `rewrite70`, `two`, `setter`, `panel`,
+`shared`, `null`. The results scan runs offline on a results file (it needs numpy); the page shows four
+precomputed simulated exams from `scripts/make_scan_demo.py`.
 A sample photo (three pages) is in `public/samples/`.
 
 ## Security
@@ -273,6 +389,8 @@ A sample photo (three pages) is in `public/samples/`.
 - Request caps: 400 KB per body, 300,000 characters, 1,500 questions.
 - Vercel sends a strict Content-Security-Policy (same-origin only; WebAssembly allowed for OCR), `nosniff`,
   `no-referrer` and a locked Permissions-Policy. Fonts and the OCR engine are self-hosted.
+- `data/people.json` holds the slice assignment and its SHA-256; the engine refuses to start if they do not
+  match, so nobody's slice can be changed after a leak to fit (or to clear) a suspect.
 - `data/design.json` holds a SHA-256 fingerprint of the bank and the custody map. The engine refuses to
   start if they do not match, so no question can be moved to another line after a leak. Publishing the
   fingerprint before the exam makes every verdict checkable.
@@ -282,14 +400,16 @@ A sample photo (three pages) is in `public/samples/`.
 ## Repository
 
 ```
-bulkhead/   engine: textsim (dependency-free TF-IDF), design, decoder, response, leaks, service
+bulkhead/   engine: textsim (dependency-free TF-IDF), design, decoder, response, leaks, service,
+            slices (people design, investigator, redraw), scan (results scan, numpy)
 api/        Vercel Python functions
 public/     the web app (HTML, CSS, JS; no build step), self-hosted fonts, Tesseract.js, sample photo
-data/       bank.json (270 questions), decoys.json, design.json (τ and the presence rule)
+data/       bank.json (270 questions), decoys.json, design.json (τ and the presence rule), people.json
 scripts/    build_bank.py: rebuilds data/ from JEEBench
-eval/       run_eval.py (main table), ocr_eval.py (OCR on page images), baselines.py, fairness.py
+eval/       run_eval.py (print lines), insider_eval.py (before the exam), scan_eval.py (results scan),
+            ocr_eval.py (OCR on page images), baselines.py, fairness.py
 tests/      unit, end-to-end and scikit-learn parity tests
-docs/       judges' notes, demo-video script, real-copy test protocol
+docs/       WINNERS_FRAME.md (judges' scores, frontier, persona, Q&A), demo-video script, real-copy protocol
 ```
 
 Sources and AI use are listed in [DISCLOSURE.md](DISCLOSURE.md). Licence: MIT.

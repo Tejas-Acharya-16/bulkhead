@@ -3,23 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bulkhead: make an exam leak name its source</title>
-<meta name="description" content="Paste a leaked or guess paper. Bulkhead names the print line, press or setter that held those questions, and limits the re-sit to the candidates who could have seen them.">
+<title>Bulkhead: a leaked exam names the insider who held it</title>
+<meta name="description" content="Every insider holds a different slice of the question pool. A leaked sample names the person who held it, their whole slice is struck before the exam, and the results alone can name a leak nobody found.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="masthead">
   <h1 class="wordmark">Bulkhead</h1>
-  <p class="lede">Paste a leaked paper. See where it left the chain of custody, and who has to re-sit.</p>
+  <p class="lede">Every insider holds a different slice of the questions. Whatever leaks names who held it, and is struck out before the exam.</p>
   <p class="design-line" id="design-line">Loading the demo exam…</p>
+  <nav class="stages" role="tablist" aria-label="When the leak is found">
+    <button type="button" role="tab" id="tab-before" aria-selected="true" data-stage="before">Before the exam: a sample surfaces</button>
+    <button type="button" role="tab" id="tab-after" aria-selected="false" data-stage="after">After the exam: a guess paper</button>
+    <button type="button" role="tab" id="tab-scan" aria-selected="false" data-stage="scan">After the exam: no paper, only results</button>
+  </nav>
 </header>
 
-<main class="desk">
+<main class="desk" id="desk">
   <section class="paper" aria-labelledby="paper-h">
-    <h2 id="paper-h">The leaked paper</h2>
+    <h2 id="paper-h">The leaked text</h2>
     <p class="hint">Try a simulated leak, or paste your own text. Number the questions (1., 2., …) or put a blank line between them.</p>
-    <div class="samples" role="group" aria-label="Simulated leaks">
+    <div class="samples" id="samples-before" role="group" aria-label="Simulated leaks before the exam">
+      <button type="button" data-kind="seller_sample">A seller's proof: 5 questions</button>
+      <button type="button" data-kind="guess_2026">Guess paper, 1 real in 4 (2026 shape)</button>
+      <button type="button" data-kind="in_brief">Notes "in brief"</button>
+      <button type="button" data-kind="two_insiders">Two insiders</button>
+      <button type="button" data-kind="three_subjects">Three experts, three subjects</button>
+      <button type="button" data-kind="no_leak">No leak</button>
+    </div>
+    <div class="samples" id="samples-after" role="group" aria-label="Simulated leaks after the exam" hidden>
       <button type="button" data-kind="line">One print line</button>
       <button type="button" data-kind="press">A whole press</button>
       <button type="button" data-kind="small">Small leak, 12 questions</button>
@@ -48,6 +61,41 @@
 
   <section class="verdict" aria-labelledby="verdict-h">
     <h2 id="verdict-h" class="sr-only">Verdict</h2>
+    <div id="before-view">
+    <div class="verdict-line" id="b-verdict-line">
+      <p class="verdict-main">No text read yet.</p>
+      <p class="verdict-sub">Who held these questions, what is struck from the draw, and the new paper appear here.</p>
+    </div>
+    <p class="truth" id="b-truth" hidden></p>
+    <figure class="chain">
+      <svg id="people" viewBox="0 0 640 300" role="img" aria-labelledby="people-title people-desc">
+        <title id="people-title">The 27 people who handle the questions</title>
+        <desc id="people-desc">For each subject, three setters, three translators and three back-translators. Each box shows how many of the leaked questions are in that person's slice.</desc>
+      </svg>
+      <figcaption>Each box is one person and the number of leaked questions in their slice. Every question is seen by one setter, one translator and one back-translator; any two people share at most <span id="overlap">10</span> of a subject's <span id="pool">90</span>.</figcaption>
+    </figure>
+    <section class="response" aria-labelledby="b-resp-h">
+      <h3 id="b-resp-h">What happens now</h3>
+      <div class="compare three">
+        <p><span class="big" id="b-burned">–</span> questions struck from the draw</p>
+        <p><span class="big" id="b-clean">–</span> leaked questions in the new paper</p>
+        <p><span class="big muted-big">22.79 lakh</span> re-sat in 2026, when one expert saw all 135 chemistry questions</p>
+      </div>
+      <ol class="steps" id="b-steps"></ol>
+    </section>
+    <section class="evidence" aria-labelledby="b-ev-h">
+      <h3 id="b-ev-h">Evidence</h3>
+      <p class="hint" id="b-ev-note">Each row is a question in the text that matches a pool question, and the three people who saw it.</p>
+      <p class="hint commit" id="b-commit"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">In text</th><th scope="col">Pool question</th><th scope="col">Seen by</th><th scope="col">Match</th></tr></thead>
+          <tbody id="b-ev-body"><tr><td colspan="4" class="empty">Nothing matched yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+    <div id="after-view" hidden>
     <div class="verdict-line" id="verdict-line">
       <p class="verdict-main">No paper read yet.</p>
       <p class="verdict-sub">The verdict, the custody chain and the evidence appear here.</p>
@@ -83,6 +131,27 @@
         </table>
       </div>
     </section>
+    </div>
+  </section>
+</main>
+
+<main class="scan" id="scan-view" hidden aria-labelledby="scan-h">
+  <section class="verdict">
+    <h2 id="scan-h">No leaked paper was ever found. The results name the slice anyway.</h2>
+    <p class="hint">Students fed one insider's questions score far better on exactly those questions than the rest of their paper predicts. Because every leak must be one of the 27 published slices, the scan tests 27 possibilities, in every city. SIMULATED exams of 10,000 candidates in 20 cities; the pool and slices are the real design.</p>
+    <div class="samples" id="samples-scan" role="group" aria-label="Simulated exams"></div>
+    <div class="verdict-line" id="s-verdict-line">
+      <p class="verdict-main">Pick a simulated exam.</p>
+      <p class="verdict-sub"></p>
+    </div>
+    <p class="truth" id="s-truth" hidden></p>
+    <figure class="chain">
+      <svg id="heat" viewBox="0 0 640 520" role="img" aria-labelledby="heat-title heat-desc">
+        <title id="heat-title">Flagged candidates by slice and city</title>
+        <desc id="heat-desc">Rows are the 27 people's slices, columns are 20 cities. Darker cells hold more candidates who scored improbably well on that slice's questions.</desc>
+      </svg>
+      <figcaption>Each cell: candidates in that city who scored on that slice's questions with less than a 1-in-1,000 chance, given the rest of their paper. Ringed: named, below a family-wise error of 1 in a million. Flagged candidates are a list for review and re-test, not a finding of cheating.</figcaption>
+    </figure>
   </section>
 </main>
 
@@ -90,12 +159,13 @@
   <h2>What is real here</h2>
   <dl>
     <div><dt>Real</dt><dd>Every question is a real JEE Advanced question (2016–2023) from JEEBench, MIT licence. Decoys in the samples are real JEE questions that are not in the bank.</dd></div>
-    <div><dt>Simulated</dt><dd>The sample leaks: real questions with copying errors, cut-offs and rewording added by code.</dd></div>
-    <div><dt>Assumed</dt><dd>The demo exam: 60 questions per form, 8 print lines, 4 presses. The re-sit figure uses an illustrative 22 lakh candidates and equal line sizes.</dd></div>
+    <div><dt>Simulated</dt><dd>The sample leaks: real questions with copying errors, cut-offs and rewording added by code. The results-scan exams: 10,000 candidates whose answers come from a standard test model.</dd></div>
+    <div><dt>Assumed</dt><dd>The people design: per subject 3 setters, 3 translators, 3 back-translators, each question seen by one of each; a pool three times the paper. The print-line exam: 60 questions per form, 8 lines, 4 presses; an illustrative 22 lakh candidates.</dd></div>
     <div><dt>Built, with limits</dt><dd>Reading photos (Tesseract OCR, in the browser). Formulas rarely survive OCR, so matching falls back on the words. Real handwriting is harder than the sample's handwriting-style font.</dd></div>
   </dl>
-  <p>A named line or press starts an investigation. It is not a finding that any person leaked the paper.</p>
+  <p>A named person, line or press starts an investigation, and a flagged candidate is a name for review. Neither is a finding that anyone leaked or used the paper.</p>
 </footer>
 <script src="app.js"></script>
+<script src="before.js"></script>
 </body>
 </html>
