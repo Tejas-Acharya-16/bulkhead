@@ -112,7 +112,7 @@ on it, and scoring on it names the slice. That framing is in the pitch, but no j
    They need the questions they translate. With a pool three times the paper, each translator handles a
    third. The cost is about three times the writing and translation work (ASSUMED).
 5. **False accusations?**
-   - In 1,800 simulated insider leaks, nobody was ever wrongly named.
+   - In 1,800 simulated papers (1,600 leaks, 200 with none), nobody was ever wrongly named.
    - A name starts an investigation.
    - The scan's flagged candidates are a list for review and re-test, never a finding.
 6. **A small leak to ten students?**

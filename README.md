@@ -129,7 +129,7 @@ Question text REAL (JEEBench); leaks SIMULATED; people design ASSUMED: per subje
 | Three insiders, three subjects (2026 pattern) | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 90 | 0 | 0 | 0 |
 | No leak: real decoys only | 1.000 | 0.000 | 0.000 | 0.005 | 0.000 | 0 | 0 | 0 | 0 |
 
-1,800 simulated insider leaks, and nobody was ever wrongly named. A 3-question sample is sometimes
+1,800 simulated papers (1,600 insider leaks and 200 with no leak), and nobody was ever wrongly named. A 3-question sample is sometimes
 too close to call between two or three people (22%). All their slices are then struck, and in the worst case
 the unseen pool is 4 questions short of a full paper. A single chance match (once in 200 papers with no leak)
 is only struck and watched, never named. Reproduce with `python3 eval/insider_eval.py`.

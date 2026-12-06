@@ -5,7 +5,7 @@ private browser window, signed out).
 
 **Problem statement**
 
-    Open Innovation · Bulkhead: exam leaks that name their source
+    Open Innovation · Bulkhead: every insider holds a different slice of the exam, so a leak names who held it
 
 **Presentation (PPT / Google Slides / Drive link)**
 Export the 7-slide deck (it follows the organisers' template) as PDF. Upload it to Google Drive, then
@@ -18,20 +18,20 @@ https://github.com/Tejas-Acharya-16/bulkhead
 https://bulkhead-pi.vercel.app
 
 **Demo video (YouTube / Drive)**
-Already made: `public/demo.mp4` (2 min 37 s, captioned, no voice), served at https://bulkhead-pi.vercel.app/demo.mp4.
+Already made: `public/demo.mp4` (1 min 39 s, captioned, no voice), served at https://bulkhead-pi.vercel.app/demo.mp4.
 Paste that link, or upload the same file to YouTube as Unlisted if the form rejects it.
 
 **Any other link**
-The results table: https://github.com/Tejas-Acharya-16/bulkhead/blob/main/results/eval.md
+The results: https://github.com/Tejas-Acharya-16/bulkhead/tree/main/results
 
-**Notes for the judges** (paste as is; about 150 words)
+**Notes for the judges** (paste as is; about 200 words)
 
-    No login needed. Open the live demo, click any simulated leak (e.g. "One print line"), then "Find the source". The verdict names the print line, press or setter; the answer key appears only after you run it.
+    No login needed. Open the live demo. "Before the exam": click "A seller's proof: 5 questions", then "Find the source". Bulkhead names the one insider whose slice holds them, strikes everything that person saw and redraws the paper. The answer key appears only after you run it.
 
-    The idea: the questions are the tracer. A QR code can be cropped and a canary's wording paraphrased; the questions cannot be dropped, because they are what the leak sells.
+    The idea: per subject, 3 setters, 3 translators and 3 back-translators each see a different third of a pool three times the paper; any two share at most a ninth. The assignment's SHA-256 is published before anyone sees a question, and software draws the paper on the exam morning. A seller must show questions to sell a leak, and students must score on them to use it: both point to one slice.
 
-    What is real: every question is a real JEE Advanced question (JEEBench, MIT licence), and the decoys are real JEE questions not in our bank. What is simulated: the leak copies (copying errors and rewording added by code). What is assumed: the demo exam (60 questions per form, 8 print lines, 4 presses). Photo input is built (in-browser OCR) but tested only on rendered fonts, not real handwriting.
+    What is real: every question is a real JEE Advanced question (JEEBench, MIT licence). Simulated: the leaks and the exam responses. Assumed: the people design and the 2PL response model.
 
-    Results on simulated leaks built from 485 real JEE questions, 14 scenarios x 200 trials: source named in all 200 trials in 13 of them, and 98.5% for a 12-question leak (its misses named no line); zero wrong lines flagged in 2,800 trials. On page images read by real OCR (Tesseract) with every formula removed: 80 of 80 verdicts correct (10 papers per case; pages rendered in fonts, not real handwriting). "Chemistry setters only" reproduces the NEET-UG 2026 pattern; "Try a sample photo" reads a photographed guess paper in the browser. Reproduce: python3 eval/run_eval.py. Run locally: python3 server.py (standard library only). Tests: python3 -m unittest discover -s tests.
+    Results: in 1,800 simulated papers (1,600 leaks, 200 with none) nobody was wrongly named; 98% of 5-question samples named the exact insider. From results alone, a tuition batch of 25 in one city was named in 25 of 25 exams; a batch of 10 was never found. Reproduce: python3 eval/insider_eval.py and eval/scan_eval.py.
 
-    Honest limits, all in the README: a photographed copy from one centre is better traced by a QR code (use both); scoring the unaffected candidates on their own block costs some ranking precision (simulated: 0.976 vs 0.988 agreement with ability at NEET size); real handwriting is not yet tested. A named line starts an investigation; it is not a finding of guilt.
+    Limits, all in the README: the people design is assumed; the pool costs about three times the writing; real handwriting is untested. A name starts an investigation; it is not a finding of guilt.
