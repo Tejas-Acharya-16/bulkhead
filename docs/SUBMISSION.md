@@ -20,6 +20,7 @@ https://bulkhead-pi.vercel.app
 **Demo video (YouTube / Drive)**
 Already made: `public/demo.mp4` (1 min 39 s, captioned, no voice), served at https://bulkhead-pi.vercel.app/demo.mp4.
 Paste that link, or upload the same file to YouTube as Unlisted if the form rejects it.
+A version with a synthetic English voice-over (Kokoro TTS, generated from `scripts/narrate_demo.py`) is at https://bulkhead-pi.vercel.app/demo-voice.mp4. Say in the notes that the voice is synthetic.
 
 **Any other link**
 The results: https://github.com/Tejas-Acharya-16/bulkhead/tree/main/results
